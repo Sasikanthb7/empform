@@ -1,0 +1,55 @@
+
+<mvc:View xmlns:form="sap.ui.layout.form" controllerName="com.sas.project1.controller.View1"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <App id="app1">
+        <Page title="My SAP UI5 App" backgroundDesign="List">
+        
+            <content>
+            <Label  text="Select Emp " />
+          <ComboBox width="50%" id="selEmp" placeholder="Select Emp"
+             items="{empModel>/empData}" selectedKey="{empModel>/selectedIndex}" selectionChange="onEmpChange">
+             <core:Item key="{empModel>EmpNo}" text="{empModel>EmpNo}" />
+             <!-- <core:Item  key="B" text="BTP" /> -->
+             </ComboBox>
+              <Panel headerText="Emp.Details" expandable="false"> 
+            <form:SimpleForm >    
+             <Label  text="Employee Name " class="sapUiTinyMarginBottom"   />
+            <Input id="ValueA"  maxLength="1000" width="50%" type="Text"  value="{empModel>/selectedEmp/EmpName}" valueState="None" />
+             <Label  text="Employee Location " />
+            <Input id="ValueB"  maxLength="1000" width="50%" type="Text" value="{empModel>/selectedEmp/EmpLoc}" />
+                
+               <Label  text="Employee Designation "  />
+            <Input id="ValueC" placeholder="Enter Value" maxLength="29" width="50%" type="Text" value="{empModel>/selectedEmp/EmpDesi}" />   
+              <Label text= "Tech Stream" />
+             <ComboBox width="50%"
+             items="{empModel>/empData}"  selectedKey="{empModel>/selectedEmp/Tech}" >
+             <core:Item key="{empModel>Tech}" text="{empModel>Tech}" />
+             <!-- <core:Item  key="B" text="BTP" /> -->
+             </ComboBox>                
+              </form:SimpleForm>   
+              </Panel>
+           <Panel headerText="Comm.Details" expandable="false">
+           <form:SimpleForm> 
+           <VBox >
+             <Input id="teleNo" placeholder="Enter Value" maxLength="29" width="50%" type="Tel" value="{empModel>/selectedEmp/Tele}" /> 
+            <Input id="Email" placeholder="Enter Value" maxLength="29" width="50%" type="Email" value="{empModel>/selectedEmp/Email}" /> 
+             </VBox>
+             </form:SimpleForm> 
+             </Panel>  
+            </content>
+              
+            <footer>
+             <Bar> <contentMiddle>
+             <Button 
+                    text="Submit" 
+                    id="myButton" 
+                    press="onSubmit" />
+                    </contentMiddle>
+                    </Bar>
+             </footer>
+        </Page>
+    </App>
+</mvc:View>
