@@ -14,7 +14,7 @@
              <core:Item key="{empModel>EmpNo}" text="{empModel>EmpNo}" />
              <!-- <core:Item  key="B" text="BTP" /> -->
              </ComboBox>
-              <Panel headerText="Emp.Details" expandable="false"> 
+              <Panel headerText="Employee Details" expandable="false"> 
             <form:SimpleForm >    
              <Label  text="Employee Name " class="sapUiTinyMarginBottom"   />
             <Input id="ValueA"  maxLength="1000" width="50%" type="Text"  value="{empModel>/selectedEmp/EmpName}" valueState="None" />
@@ -31,7 +31,7 @@
              </ComboBox>                
               </form:SimpleForm>   
               </Panel>
-           <Panel headerText="Comm.Details" expandable="false">
+           <Panel headerText="Contact Details" expandable="false">
            <form:SimpleForm> 
            <VBox >
              <Input id="teleNo" placeholder="Enter Value" maxLength="29" width="50%" type="Tel" value="{empModel>/selectedEmp/Tele}" /> 
